@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubem Mota - El Candidato Ideal | IOT Lenses</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --iot-dark: #002060; /* Azul Profundo Corporativo */
+            --iot-light: #00A0E3; /* Azul Claro/Ciano */
+            --iot-accent: #4FD1C5; /* Verde Água para destaques */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #2d3748;
+            --text-gray: #718096;
+            --gradient-bg: linear-gradient(135deg, #001540 0%, #002060 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- UTILS --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .highlight {
+            color: var(--iot-light);
+            font-weight: 700;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            background: var(--gradient-bg);
+            color: var(--white);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background Particles (Simulated) */
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.6;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50px); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--iot-light);
+            box-shadow: 0 0 20px rgba(0, 160, 227, 0.5);
+            object-fit: cover;
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--iot-light);
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--iot-light);
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1rem;
+            color: var(--white);
+            margin-top: 10px;
+        }
+
+        /* --- CARDS SECTION (WHY ME) --- */
+        .cards-section {
+            background-color: var(--white);
+            position: relative;
+            top: -50px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--iot-dark);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--iot-light);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid transparent;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top-color: var(--iot-light);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--iot-dark);
+            margin-bottom: 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--iot-dark);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* --- DATA VISUALIZATION SECTION --- */
+        .data-section {
+            background-color: #f0f4f8;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .chart-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .text-box h3 {
+            font-size: 1.8rem;
+            color: var(--iot-dark);
+            margin-bottom: 20px;
+        }
+
+        .text-box p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .metric-highlight {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--iot-light);
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline-section {
+            background-color: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--iot-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0; /* Hidden for animation */
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            transform: translateX(-50px);
+        }
+        .timeline-item.left.visible {
+            transform: translateX(0);
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            transform: translateX(50px);
+        }
+        .timeline-item.right.visible {
+            transform: translateX(0);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white);
+            border: 4px solid var(--iot-dark);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item.right::after {
+            left: -10px;
+        }
+
+        .content-box {
+            padding: 20px;
+            background-color: var(--white);
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--iot-dark);
+        }
+
+        .year {
+            font-weight: 800;
+            color: var(--iot-light);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- LANGUAGE GOAL SECTION --- */
+        .language-section {
+            background: var(--iot-dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .lang-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .lang-chart-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        .lang-text {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .lang-text h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .checklist i {
+            color: var(--iot-accent);
+            margin-right: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #001540;
+            color: var(--white);
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .cta-btn {
+            background-color: var(--iot-light);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 160, 227, 0.4);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--white);
+            color: var(--iot-light);
+            transform: scale(1.05);
+        }
+
+        .contact-icons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .icon-box:hover {
+            background: var(--iot-light);
+        }
+
+        /* --- ANIMATION CLASSES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media screen and (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .charts-container { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .timeline-item.left::after { left: 21px; }
+            .timeline-item.right { left: 0%; }
+            .lang-grid { flex-direction: column; text-align: center; }
+            .lang-text { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO HEADER -->
+    <header>
+        <div class="hero-content container">
+            <img src="foto_perfil.png" alt="Rubem Mota" class="profile-img">
+            <h1 class="hero-title">Rubem Moreira Mota</h1>
+            <h2 class="hero-subtitle">Gerente de Ventas | Cono Sur & LATAM</h2>
+            
+            <div class="hero-badge">
+                <i class="fas fa-check-circle"></i> Disponibilidad Inmediata para Mudanza
+            </div>
+            <br>
+            <a href="#contact" class="cta-btn" style="margin-top: 30px;">Agendar Entrevista</a>
+        </div>
+    </header>
+
+    <!-- CARDS SECTION -->
+    <section class="section-padding cards-section">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Soy el <span class="highlight">Fit Perfecto</span>?</h2>
+            
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>ADN High-Tech (ZEISS)</h3>
+                    <p>Vengo del <strong>ZEISS Group</strong>. Conozco a profundidad la tecnología FreeForm y los tratamientos premium. No necesito entrenamiento técnico, ya hablo el idioma de la excelencia óptica.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Estrategia B2B2C</h3>
+                    <p>Entiendo que el éxito del Laboratorio Independiente depende de la Óptica y del Médico. Mi enfoque es ayudar a sus clientes a vender más valor (Sell-out).</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Data Driven</h3>
+                    <p>Graduando en <strong>Ciencia de Datos</strong>. Transformo números de CRM en planes de acción tácticos. Menos intuición, más previsibilidad de ingresos.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Solidez de Negocios</h3>
+                    <p>Bachiller en <strong>Administración</strong> (UEL). Aporto una visión estructurada de negocios y gestión, fundamental para negociar con dueños de laboratorios y desarrollar planes estratégicos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA & CHARTS SECTION -->
+    <section class="section-padding data-section">
+        <div class="container">
+            <div class="charts-container">
+                <!-- Text / Insight -->
+                <div class="text-box">
+                    <h3>Impacto Comprobado</h3>
+                    <p>En mi última experiencia en el sector óptico (ZEISS), el desafío era recuperar una región estratégica. Los resultados hablan por sí mismos.</p>
+                    
+                    <div class="metric-highlight">
+                        <span class="metric-value">+20%</span>
+                        <span class="metric-label">Sobre la Meta Anual</span>
+                    </div>
+                    <div class="metric-highlight">
+                        <span class="metric-value">2 Meses</span>
+                        <span class="metric-label">Para recuperar Market Share</span>
+                    </div>
+                    <div class="metric-highlight">
+                        <span class="metric-value">R$ 1.8M</span>
+                        <span class="metric-label">Récord de Facturación Mensual</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Chart -->
+                <div class="chart-box">
+                    <canvas id="marketShareChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="charts-container" style="margin-top: 60px;">
+                <div class="chart-box">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+                <div class="text-box">
+                    <h3>Perfil Multidisciplinario</h3>
+                    <p>Mi perfil combina la agresividad comercial de un <strong>Hunter</strong> con la capacidad analítica de un <strong>Científico de Datos</strong> y el conocimiento técnico de un especialista óptico.</p>
+                    <p>Esta combinación es ideal para <strong>IOT Lenses</strong>, que vende tecnología compleja y necesita argumentos de valor sólidos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section class="section-padding timeline-section">
+        <div class="container">
+            <h2 class="section-title">Trayectoria de Éxito</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="content-box">
+                        <span class="year">2025 - Actual</span>
+                        <h3>GM Financial</h3>
+                        <p>Récord histórico de ventas en el 3er mes. Gestión de grandes cuentas corporativas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="content-box">
+                        <span class="year">2024 - 2025</span>
+                        <h3>Cebrace (Saint-Gobain)</h3>
+                        <p>Crecimiento del 35% en ingresos en el sector industrial (vidrio).</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="content-box">
+                        <span class="year">2022 - 2024</span>
+                        <h3>ZEISS Group</h3>
+                        <p><strong>Experiencia Clave:</strong> Venta de Lentes FreeForm, recuperación de share y propaganda médica.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="content-box">
+                        <span class="year">2018 - 2022</span>
+                        <h3>Localiza</h3>
+                        <p>Premio a la Mejor Rentabilidad de Cartera (RPD) en Brasil.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LANGUAGE GOAL -->
+    <section class="section-padding language-section">
+        <div class="container">
+            <div class="lang-grid">
+                <div class="lang-text">
+                    <h3>Compromiso con el Español</h3>
+                    <ul class="checklist">
+                        <li><i class="fas fa-check"></i> <strong>Nivel Actual:</strong> Intermedio / Profesional</li>
+                        <li><i class="fas fa-rocket"></i> <strong>Meta:</strong> Fluidez de Negocios en 90 días</li>
+                        <li><i class="fas fa-globe"></i> <strong>Estrategia:</strong> Inmersión total y clases intensivas</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                        *Mi capacidad de adaptación es rápida, probada al vivir y trabajar en 8 estados diferentes de Brasil.
+                    </p>
+                </div>
+                
+                <!-- Circular Progress Bar using Chart.js -->
+                <div class="lang-chart-container">
+                    <canvas id="languageChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">¿Hablamos sobre el futuro en el Cono Sur?</h2>
+            <p>Estoy listo para el desafío y disponible para mudanza inmediata.</p>
+            
+            <div class="contact-icons">
+                <a href="https://linkedin.com/in/byrubem" class="icon-box" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:rubem.mota@icloud.com" class="icon-box"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+5511994090868" class="icon-box"><i class="fas fa-phone"></i></a>
+            </div>
+
+            <a href="mailto:rubem.mota@icloud.com" class="cta-btn">Contactar Ahora</a>
+            
+            <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.5;">
+                &copy; 2025 Rubem Moreira Mota. Diseñado para IOT Lenses.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- 1. CHARTS CONFIGURATION ---
+        
+        // Market Share / Growth Chart
+        const ctxMarket = document.getElementById('marketShareChart').getContext('2d');
+        const marketShareChart = new Chart(ctxMarket, {
+            type: 'bar',
+            data: {
+                labels: ['Inicio', 'Mes 1', 'Mes 2 (Meta)', 'Cierre Año'],
+                datasets: [{
+                    label: 'Recuperación de Market Share (ZEISS)',
+                    data: [40, 75, 100, 120],
+                    backgroundColor: [
+                        'rgba(0, 160, 227, 0.2)',
+                        'rgba(0, 160, 227, 0.5)',
+                        'rgba(0, 32, 96, 0.8)',
+                        'rgba(79, 209, 197, 1)'
+                    ],
+                    borderColor: [
+                        'rgba(0, 160, 227, 1)',
+                        'rgba(0, 160, 227, 1)',
+                        'rgba(0, 32, 96, 1)',
+                        'rgba(79, 209, 197, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Crecimiento vs Meta (%)' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // Skills Radar Chart
+        const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+        const skillsChart = new Chart(ctxSkills, {
+            type: 'radar',
+            data: {
+                labels: ['Ventas Consultivas', 'Tecnología Óptica', 'Ciencia de Datos', 'Gestión de Territorio', 'Liderazgo'],
+                datasets: [{
+                    label: 'Nivel de Competencia',
+                    data: [95, 90, 80, 95, 85],
+                    fill: true,
+                    backgroundColor: 'rgba(0, 160, 227, 0.2)',
+                    borderColor: 'rgb(0, 32, 96)',
+                    pointBackgroundColor: 'rgb(0, 160, 227)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(0, 160, 227)'
+                }]
+            },
+            options: {
+                elements: {
+                    line: { borderWidth: 3 }
+                },
+                scales: {
+                    r: {
+                        angleLines: { display: false },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        // Language Doughnut Chart
+        const ctxLang = document.getElementById('languageChart').getContext('2d');
+        const languageChart = new Chart(ctxLang, {
+            type: 'doughnut',
+            data: {
+                labels: ['Dominado', 'En Desarrollo'],
+                datasets: [{
+                    data: [65, 35],
+                    backgroundColor: ['#4FD1C5', 'rgba(255,255,255,0.2)'],
+                    borderWidth: 0,
+                    cutout: '70%'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                }
+            }
+        });
+
+        // --- 2. SCROLL ANIMATIONS (Intersection Observer) ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Stop observing once visible if you want animation only once
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
